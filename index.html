@@ -1,0 +1,251 @@
+<!DOCTYPE html> <!-- Fortæller browseren at det er HTML5 -->
+<html lang="da"> <!-- Sproget på siden er dansk -->
+<head>
+    <meta charset="UTF-8"> 
+    <title>Instagram Quiz</title>
+    <style>
+        /* Styling af hele siden */
+        body {
+            background: linear-gradient(to right, #833AB4, #FD1D1D, #FCAF45);  /* Instagram gradient baggrund */
+            padding: 20px;  /* Luft omkring hele siden */
+            margin: 0;  /* Fjerner standard margin */
+        }
+
+        /* Den hvide boks som indeholder quizzen */
+        .container {
+            background: white;  
+            max-width: 600px;  
+            margin: 50px auto;  /* Centrerer boksen på siden */
+            padding: 30px;  
+            border-radius: 15px;  
+        }
+
+        /* Overskriften "Instagram Quiz" */
+        h1 {
+            text-align: center;  
+            color: #333;  /* Mørk grå farve */
+        }
+
+        /* Underteksten */
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Spørgsmålsoverskrifter */
+        h2 {
+            color: #833AB4;  /* Instagram lilla farve */
+            font-size: 18px;  
+            margin-top: 25px;  
+            margin-bottom: 15px;  
+        }
+
+        /* De svarmuligheder der er */
+        label {
+            display: block;  /* Hver svarmulighed på sin egen linje */
+            padding: 12px; 
+            margin: 8px 0;  
+            background: #f9f9f9; 
+            border: 2px solid #ddd;  /* Grå kant */
+            border-radius: 8px;  /* Runde hjørner */
+            cursor: pointer;  /* Hånd-ikon ved hover */
+        }
+
+        /* Når musen holder over en label */
+        label:hover {
+            background: #f0f0f0;  /* Mørkere grå baggrund */
+        }
+
+        /* Checkboksene */
+        input[type="checkbox"] {
+            margin-right: 10px;  
+        }
+
+        /* "Tjek svar" knappen */
+        .tjekKnap {
+            background: linear-gradient(to right, #833AB4, #FD1D1D);  /* Instagram gradient */
+            color: white;  
+            padding: 15px 30px;  /* Gør knappen større */
+            font-size: 16px;  /* Tekststørrelse */
+            border: none;  /* Fjerner den sorte kant om knappen */
+            border-radius: 8px;  
+            cursor: pointer; 
+            display: block;  /* Knappen på sin egen linje */
+            margin: 30px auto;  /* Centrerer knappen */
+            font-weight: bold; 
+        }
+
+        /* Når musen holder over knappen */
+        .tjekKnap:hover {
+            opacity: 0.9;  /* Lidt mere gennemsigtig end før */
+        }
+    </style>
+
+    <script>
+        /* Funktion som tjekker svar og farver labels */
+        function respons() {
+            // Første spørgsmål - Sikkerhed
+            let mange = document.getElementById("mange");
+            let adgang = document.getElementById("adgang");
+            let poste = document.getElementById("poste");
+
+            let mangelabel = document.getElementById("mangelabel");
+            let adganglabel = document.getElementById("adganglabel");
+            let postelabel = document.getElementById("postelabel");
+
+            // Kun "adgang" er korrekt → grøn
+            if (mange.checked) mangelabel.style.color = "red";
+            else mangelabel.style.color = "green";
+
+            if (adgang.checked) adganglabel.style.color = "green";
+            else adganglabel.style.color = "red";
+
+            if (poste.checked) postelabel.style.color = "red";
+            else postelabel.style.color = "green";
+
+
+            // Andet spørgsmål - Cookies
+            let alle = document.getElementById("alle");
+            let tekniske = document.getElementById("tekniske");
+            let ingen = document.getElementById("ingen");
+
+            let allelabel = document.getElementById("allelabel");
+            let tekniskelabel = document.getElementById("tekniskelabel");
+            let ingenlabel = document.getElementById("ingenlabel");
+
+            // Kun "tekniske" er korrekt → grøn
+            if (alle.checked) allelabel.style.color = "red";
+            else allelabel.style.color = "green";
+
+            if (tekniske.checked) tekniskelabel.style.color = "green";
+            else tekniskelabel.style.color = "red";
+
+            if (ingen.checked) ingenlabel.style.color = "red";
+            else ingenlabel.style.color = "green";
+
+
+            // Tredje spørgsmål - Algoritmen
+            let tilfældig = document.getElementById("tilfældig");
+            let adfærd = document.getElementById("adfærd");
+            let sletter = document.getElementById("sletter");
+
+            let tilfældiglabel = document.getElementById("tilfældiglabel");
+            let adfærdlabel = document.getElementById("adfærdlabel");
+            let sletterlabel = document.getElementById("sletterlabel");
+
+            // Kun "adfærd" er korrekt → grøn
+            if (tilfældig.checked) tilfældiglabel.style.color = "red";
+            else tilfældiglabel.style.color = "green";
+
+            if (adfærd.checked) adfærdlabel.style.color = "green";
+            else adfærdlabel.style.color = "red";
+
+            if (sletter.checked) sletterlabel.style.color = "red";
+            else sletterlabel.style.color = "green";
+
+
+            // Fjerde spørgsmål - GDPR
+            let billeder = document.getElementById("billeder");
+            let data = document.getElementById("data");
+            let password = document.getElementById("password");
+
+            let bilderlabel = document.getElementById("bilderlabel");
+            let datalabel = document.getElementById("datalabel");
+            let passwordlabel = document.getElementById("passwordlabel");
+
+            // Kun "data" er korrekt → grøn
+            if (billeder.checked) bilderlabel.style.color = "red";
+            else bilderlabel.style.color = "green";
+
+            if (data.checked) datalabel.style.color = "green";
+            else datalabel.style.color = "red";
+
+            if (password.checked) passwordlabel.style.color = "red";
+            else passwordlabel.style.color = "green";
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Instagram Quiz</h1>
+        <p class="subtitle">Test din viden om Instagram</p>
+
+        <!-- Spørgsmål 1 -->
+        <h2>1. Hvad er vigtigt for din sikkerhed på Instagram?</h2>
+        <label id="mangelabel">
+            <input type="checkbox" id="mange">
+            At have mange følgere
+        </label>
+
+        <label id="adganglabel">
+            <input type="checkbox" id="adgang">
+            En stærk adgangskode
+        </label>
+
+        <label id="postelabel">
+            <input type="checkbox" id="poste">
+            At poste hver dag
+        </label>
+
+
+        <!-- Spørgsmål 2 -->
+        <h2>2. Hvad bør du acceptere for bedste oplevelse?</h2>
+        <label id="allelabel">
+            <input type="checkbox" id="alle">
+            Alle cookies
+        </label>
+
+        <label id="tekniskelabel">
+            <input type="checkbox" id="tekniske">
+            Tekniske cookies
+        </label>
+
+        <label id="ingenlabel">
+            <input type="checkbox" id="ingen">
+            Ingen cookies
+        </label>
+
+
+        <!-- Spørgsmål 3 -->
+        <h2>3. Hvad gør algoritmen på Instagram?</h2>
+        <label id="tilfældiglabel">
+            <input type="checkbox" id="tilfældig">
+            Viser tilfældigt indhold
+        </label>
+
+        <label id="adfærdlabel">
+            <input type="checkbox" id="adfærd">
+            Bestemmer dit indhold ud fra din adfærd
+        </label>
+
+        <label id="sletterlabel">
+            <input type="checkbox" id="sletter">
+            Sletter gamle billeder
+        </label>
+
+
+        <!-- Spørgsmål 4 -->
+        <h2>4. Hvad beskytter GDPR?</h2>
+        <label id="bilderlabel">
+            <input type="checkbox" id="billeder">
+            Dine billeder
+        </label>
+
+        <label id="datalabel">
+            <input type="checkbox" id="data">
+            Dine personlige data
+        </label>
+
+        <label id="passwordlabel">
+            <input type="checkbox" id="password">
+            Din adgangskode
+        </label>
+
+
+        <!-- Knap der tjekker svar -->
+        <button class="tjekKnap" onclick="respons()">Tjek svar</button>
+    </div>
+</body>
+</html>
